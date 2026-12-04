@@ -1,25 +1,44 @@
 # Facebook TV — LG webOS
 
-A TV-first Facebook launcher and navigation shell designed for LG webOS TVs and remote controls.
+A remote-first Facebook-style experience for LG webOS TVs.
 
-## Current app features
-- Full-screen 1080p dashboard with large, high-contrast TV controls
-- Remote-friendly navigation using directional keys and OK / Enter
-- Quick destinations for Home Feed, Watch, Reels, Groups, Friends, Marketplace, Notifications, and Messenger
-- Search field that opens Facebook's official search page
-- Direct navigation to official Facebook / Messenger destinations
-- No collection or storage of Facebook passwords
+## Interface
 
-## Important limitations
-This is a webOS web app, not Meta's proprietary Android/iOS Facebook application. It cannot reproduce Facebook's private native features or bypass Meta's login, browser, API, DRM, or account-security restrictions. Each destination opens on the official Meta website. Whether sign-in, feed content, messaging, and video playback work depends on Facebook's current compatibility with the TV's built-in web engine and firmware.
+- TV-oriented Facebook-style home screen and navigation rail
+- Home, Watch, Reels, Friends, Groups, Marketplace, Notifications, Messenger and Pages shortcuts
+- Facebook search shortcut
+- Remote control focus, directional navigation, OK/Enter activation and Back handling
+- 1080p layout with responsive fallback for smaller screens
+- No Facebook password collection or local credential storage
 
-The target TV in this project is an LG webOS 4.x device. Test on the actual television before treating any website feature as supported.
+## Important compatibility boundary
 
-## Build and install
-Use the LG webOS TV SDK / CLI to package this directory as an IPK, then install it on a paired TV with the webOS CLI. The app manifest is `appinfo.json`, entry page is `index.html`.
+This project is an independent webOS client shell, **not Meta's official native Facebook application**. It opens the official Facebook and Messenger websites for account sign-in and live account data. It does not use private Meta APIs, scrape private account content, or bypass login, browser checks, DRM, or security controls.
 
-## Next validation steps
-1. Package with the matching webOS TV SDK.
-2. Install on the target LG TV.
-3. Verify remote focus movement, Back behavior, and every official destination.
-4. Record any Facebook browser-compatibility error shown by the TV.
+Consequently, real feed content, posting, comments, messaging, Watch and Reels playback depend on Meta allowing the TV's built-in browser to use those official websites. The target device is an LG webOS 4.x TV; Meta may show an unsupported-browser message or disable features. A larger IPK cannot remove those server-side restrictions. No demo posts or fake account data are presented as real Facebook content.
+
+## Build an IPK
+
+A GitHub Actions workflow is included at **Actions → Build LG webOS IPK**. Run it manually or push a change to `main`. It:
+1. Installs the current webOS CLI.
+2. Generates the required 80×80 and 130×130 PNG icons.
+3. Checks the JavaScript syntax.
+4. Packages the project with `ares-package`.
+5. Uploads the resulting `.ipk` as a workflow artifact.
+
+For a local build, install Node.js 20+ and the webOS CLI, then run:
+
+```sh
+npm install -g @webos-tools/cli
+ares-package .
+```
+
+## Install and test
+
+Install the generated package on a paired TV using `ares-install --device ashikatv <package.ipk>`, then launch it with `ares-launch --device ashikatv com.ashika.facebooktv`.
+
+The TV must be reachable over the local network and Developer Mode must be active. A failed SSH route or disabled Developer Mode prevents installation regardless of the IPK.
+
+## Project status
+
+The TV interface and remote-navigation shell are implemented in the repository. The IPK must still be built by the workflow and tested on the physical LG TV. Meta website compatibility cannot be confirmed without that on-device test.
