@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Facebook TV</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <header class="topbar">
+      <div class="brand"><span class="fb-mark">f</span><span>Facebook <small>TV</small></span></div>
+      <div class="hint">Use your TV remote</div>
+    </header>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">SOCIAL ON THE BIG SCREEN</p>
+        <h1>Stay connected<br>from your couch.</h1>
+        <p class="sub">Open Facebook, watch videos and catch up with friends on your LG TV.</p>
+        <div class="actions">
+          <button id="openFacebook" class="primary" autofocus>Open Facebook</button>
+          <button id="openMobile" class="secondary">Try mobile site</button>
+        </div>
+        <p id="status" class="status" aria-live="polite">Choose an option to continue.</p>
+      </div>
+      <div class="visual" aria-hidden="true">
+        <div class="screen-card">
+          <div class="screen-top"><i></i><i></i><i></i><span>facebook</span></div>
+          <div class="screen-content"><div class="avatar"></div><div class="lines"><b></b><i></i></div><div class="post-image"></div><div class="post-actions">Like　 Comment　 Share</div></div>
+        </div>
+        <div class="bubble bubble-one">f</div><div class="bubble bubble-two">▶</div>
+      </div>
+    </section>
+    <footer>Facebook is a third-party service. Sign in only on Facebook's official website.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
