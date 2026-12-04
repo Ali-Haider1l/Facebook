@@ -81,9 +81,8 @@ for i, (name, c1, c2, tagline) in enumerate(THEMES):
     d.text((100,700), tagline, font=font(39), fill=(255,255,255,255))
     d.text((100,780), "FACEBOOK TV  •  DISCOVER", font=font(18), fill=(215,230,245,220))
     # Add restrained texture so offline covers retain visual depth on large TVs.
-    noise = Image.effect_noise((W,H), 13).convert("L")
-    overlay = Image.new("RGB",(W,H),(255,255,255))
-    im = Image.composite(overlay, im, noise.point(lambda p: int(p*0.10)))
+    grain = Image.effect_noise((W,H), 28).convert("RGB")
+    im = Image.blend(im, grain, 0.16)
     im.save(OUT / ("cover-%02d.jpg" % (i+1)), "JPEG", quality=91, optimize=True, progressive=True)
 
 # Local square profile/community tiles with distinct colour palettes and initials.
