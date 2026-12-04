@@ -2,38 +2,51 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="theme-color" content="#0866ff">
   <title>Facebook TV</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main id="app">
+  <div class="app-shell">
     <header class="topbar">
-      <div class="brand"><span class="fb-mark">f</span><span>Facebook <small>TV</small></span></div>
-      <div class="hint">Use your TV remote</div>
+      <div class="brand"><span class="fb-logo">f</span><span>facebook <em>TV</em></span></div>
+      <div class="top-actions"><span class="remote-hint">Navigate with your TV remote</span><button class="icon-btn" id="reloadBtn" aria-label="Reload app" title="Reload">↻</button></div>
     </header>
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">SOCIAL ON THE BIG SCREEN</p>
-        <h1>Stay connected<br>from your couch.</h1>
-        <p class="sub">Open Facebook, watch videos and catch up with friends on your LG TV.</p>
-        <div class="actions">
-          <button id="openFacebook" class="primary" autofocus>Open Facebook</button>
-          <button id="openMobile" class="secondary">Try mobile site</button>
+    <main>
+      <section class="welcome">
+        <div class="welcome-copy">
+          <p class="kicker">YOUR SOCIAL WORLD, ON THE BIG SCREEN</p>
+          <h1>Welcome to<br><span>Facebook TV.</span></h1>
+          <p class="intro">Catch up with the people and pages you care about. Choose a destination to open Facebook's official website.</p>
+          <div class="search-row">
+            <input id="searchInput" type="search" placeholder="Search Facebook" aria-label="Search Facebook">
+            <button class="search-btn" id="searchBtn">Search</button>
+          </div>
         </div>
-        <p id="status" class="status" aria-live="polite">Choose an option to continue.</p>
-      </div>
-      <div class="visual" aria-hidden="true">
-        <div class="screen-card">
-          <div class="screen-top"><i></i><i></i><i></i><span>facebook</span></div>
-          <div class="screen-content"><div class="avatar"></div><div class="lines"><b></b><i></i></div><div class="post-image"></div><div class="post-actions">Like　 Comment　 Share</div></div>
+        <div class="feature-art" aria-hidden="true">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="social-card card-main"><div class="fake-avatar"></div><div class="fake-lines"><b></b><i></i></div><div class="fake-photo"></div><div class="fake-reactions">♥　☻　↗</div></div>
+          <div class="float-icon icon-f">f</div><div class="float-icon icon-play">▶</div><div class="float-icon icon-chat">•••</div>
         </div>
-        <div class="bubble bubble-one">f</div><div class="bubble bubble-two">▶</div>
-      </div>
-    </section>
-    <footer>Facebook is a third-party service. Sign in only on Facebook's official website.</footer>
-  </main>
+      </section>
+      <section class="destinations">
+        <div class="section-heading"><div><p class="kicker">EXPLORE</p><h2>Where would you like to go?</h2></div><span class="section-note">Select a card with OK / Enter</span></div>
+        <div class="tile-grid" id="tileGrid">
+          <button class="tile tile-home" data-url="https://www.facebook.com/" data-name="Home"><span class="tile-icon">⌂</span><strong>Home Feed</strong><small>Posts from friends and pages</small></button>
+          <button class="tile tile-watch" data-url="https://www.facebook.com/watch/" data-name="Watch"><span class="tile-icon">▶</span><strong>Watch</strong><small>Videos and creators</small></button>
+          <button class="tile tile-reels" data-url="https://www.facebook.com/reels/" data-name="Reels"><span class="tile-icon">▣</span><strong>Reels</strong><small>Short-form videos</small></button>
+          <button class="tile tile-groups" data-url="https://www.facebook.com/groups/" data-name="Groups"><span class="tile-icon">♧</span><strong>Groups</strong><small>Communities you follow</small></button>
+          <button class="tile tile-friends" data-url="https://www.facebook.com/friends/" data-name="Friends"><span class="tile-icon">♙</span><strong>Friends</strong><small>People you may know</small></button>
+          <button class="tile tile-market" data-url="https://www.facebook.com/marketplace/" data-name="Marketplace"><span class="tile-icon">▤</span><strong>Marketplace</strong><small>Discover local listings</small></button>
+          <button class="tile tile-notifications" data-url="https://www.facebook.com/notifications/" data-name="Notifications"><span class="tile-icon">♢</span><strong>Notifications</strong><small>See what's new</small></button>
+          <button class="tile tile-messenger" data-url="https://www.messenger.com/" data-name="Messenger"><span class="tile-icon">➤</span><strong>Messenger</strong><small>Open your conversations</small></button>
+        </div>
+      </section>
+    </main>
+    <footer><span id="status" role="status" aria-live="polite">Ready. Choose a section to continue.</span><span>Sign in only on official Facebook or Messenger pages.</span></footer>
+  </div>
   <script src="app.js"></script>
 </body>
 </html>
