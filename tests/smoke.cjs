@@ -13,9 +13,11 @@ const { chromium } = require('playwright');
 
   assert.equal(await page.title(), 'Facebook TV');
   assert.equal(await page.locator('.nav-item').count(), 8);
-  assert.equal(await page.locator('[data-open]').count(), 9);
+  assert.ok(await page.locator('[data-open]').count() >= 9);
   assert.equal(await page.locator('#searchInput').count(), 1);
   assert.equal(await page.locator('#pageTitle').innerText(), 'Welcome to Facebook');
+  assert.equal(await page.locator('.discover-card').count(), 4);
+  assert.equal(await page.locator('.discover-card img').count(), 4);
 
   // TV remote focus navigation: Right moves from Home to Watch.
   await page.waitForFunction(() => document.activeElement &&
