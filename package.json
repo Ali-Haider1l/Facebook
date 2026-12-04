@@ -1,0 +1,12 @@
+{
+  "name": "facebook-tv-webos",
+  "version": "2.0.1",
+  "private": true,
+  "description": "Browser smoke tests for the Facebook TV webOS shell",
+  "scripts": {
+    "test:browser": "node tests/smoke.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.55.0"
+  }
+}
