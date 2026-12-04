@@ -12,11 +12,10 @@ jobs:
   package:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          # Resolve the branch instead of the connector's nonstandard event SHA.
-          ref: main
+      - name: Download source snapshot
+        run: |
+          curl -fsSL --retry 3 https://github.com/Ali-Haider1l/Facebook/archive/refs/heads/main.tar.gz -o /tmp/facebook-tv-source.tar.gz
+          tar -xzf /tmp/facebook-tv-source.tar.gz --strip-components=1
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
