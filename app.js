@@ -21,7 +21,7 @@
       event.preventDefault(); buttons[Math.max(0, current - 1)].focus();
     } else if (event.key === "Enter" || event.keyCode === 13) {
       if (document.activeElement && document.activeElement.tagName === "BUTTON") document.activeElement.click();
-    } else if (event.key === "Back" || event.keyCode === 461 || event.keyCode ===  BrowserBack) {
+    } else if (event.key === "Back" || event.keyCode === 461 || event.key === "BrowserBack") {
       // Let webOS handle its native Back behavior.
     }
   });
