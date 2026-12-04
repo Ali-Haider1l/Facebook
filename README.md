@@ -29,6 +29,19 @@ A GitHub Actions workflow is included at **Actions → Build LG webOS IPK**. Run
 For a local build, install Node.js 20+ and the webOS CLI, then run:
 
 ```sh
+python -m pip install pillow
+python - <<'PY'
+from PIL import Image, ImageDraw, ImageFont
+for size, name in ((80, "icon.png"), (130, "largeIcon.png")):
+    image = Image.new("RGBA", (size, size), "#0866ff")
+    draw = ImageDraw.Draw(image)
+    font = ImageFont.truetype("DejaVuSans-Bold.ttf", int(size * 0.9))
+    box = draw.textbbox((0, 0), "f", font=font)
+    x = (size - (box[2] - box[0])) / 2 - box[0] - size * 0.025
+    y = (size - (box[3] - box[1])) / 2 - box[1] - size * 0.12
+    draw.text((x, y), "f", font=font, fill="white")
+    image.save(name, "PNG")
+PY
 npm install -g @webos-tools/cli
 ares-package .
 ```
