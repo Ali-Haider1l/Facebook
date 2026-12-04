@@ -49,7 +49,7 @@ jobs:
       - name: Package IPK
         run: |
           mkdir -p dist
-          ares-package . --outdir dist
+          ares-package --outdir dist .
           ls -lh dist/*.ipk
       - name: Upload IPK artifact
         uses: actions/upload-artifact@v4
