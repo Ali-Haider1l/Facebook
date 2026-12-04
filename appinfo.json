@@ -5,8 +5,10 @@
   "type": "web",
   "main": "index.html",
   "title": "Facebook TV",
+  "appDescription": "Facebook-style experience for your LG TV",
   "icon": "icon.png",
   "largeIcon": "largeIcon.png",
+  "iconColor": "#0866ff",
   "resolution": "1920x1080",
   "requiredMemory": 128
 }
