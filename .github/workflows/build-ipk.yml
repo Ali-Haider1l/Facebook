@@ -17,9 +17,9 @@ jobs:
           curl -fsSL --retry 3 https://github.com/Ali-Haider1l/Facebook/archive/${GITHUB_SHA}.tar.gz -o /tmp/facebook-tv-source.tar.gz
           tar -xzf /tmp/facebook-tv-source.tar.gz --strip-components=1
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
       - name: Install browser simulator dependencies
         run: |
           npm install --prefix /tmp/facebook-tv-tests playwright
@@ -27,7 +27,7 @@ jobs:
       - name: Run TV browser simulator
         run: NODE_PATH=/tmp/facebook-tv-tests/node_modules node tests/smoke.cjs
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.x"
       - name: Install icon generator dependency
@@ -70,7 +70,7 @@ jobs:
           print('Verified IPK size:', round(packages[0].stat().st_size / 1024 / 1024, 2), 'MiB')
           PY
       - name: Upload IPK artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: Facebook-TV-webOS-IPK
           path: dist/*.ipk
