@@ -14,10 +14,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Resolve the branch instead of the connector's nonstandard event SHA.
+          ref: main
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Install browser simulator dependencies
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+      - name: Run TV browser simulator
+        run: npm run test:browser
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
