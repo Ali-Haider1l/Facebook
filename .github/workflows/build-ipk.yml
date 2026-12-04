@@ -23,10 +23,10 @@ jobs:
           node-version: 20
       - name: Install browser simulator dependencies
         run: |
-          npm install
-          npx playwright install --with-deps chromium
+          npm install --prefix /tmp/facebook-tv-tests playwright
+          /tmp/facebook-tv-tests/node_modules/.bin/playwright install --with-deps chromium
       - name: Run TV browser simulator
-        run: npm run test:browser
+        run: NODE_PATH=/tmp/facebook-tv-tests/node_modules node tests/smoke.cjs
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
