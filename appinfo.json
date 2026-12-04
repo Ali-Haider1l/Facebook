@@ -1,11 +1,12 @@
 {
   "id": "com.ashika.facebooktv",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "vendor": "Ashika",
   "type": "web",
   "main": "index.html",
   "title": "Facebook TV",
   "icon": "icon.png",
   "largeIcon": "largeIcon.png",
-  "resolution": "1920x1080"
+  "resolution": "1920x1080",
+  "requiredMemory": 128
 }
